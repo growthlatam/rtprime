@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RT Prime — O Clube de Leitura Jurídico da Thomson Reuters</title>
+  <meta name="description" content="O mais amplo clube de assinatura de livros jurídicos do Brasil, o único com curadoria por área do Direito. Seja RT Prime." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange:   #E8521A;
+      --orange-h: #D44514;
+      --green:    #1B3D2A;
+      --green-m:  #24522F;
+      --gold:     #F0BC2C;
+      --cream:    #FBF6ED;
+      --white:    #FFFFFF;
+      --g50:      #F9F7F3;
+      --g100:     #F4F2EE;
+      --g200:     #E8E4DC;
+      --g400:     #A09C94;
+      --g600:     #6B6760;
+      --text:     #1A1714;
+      --r:        5px;
+      --sh-sm:    0 2px 8px rgba(0,0,0,.07);
+      --sh-md:    0 8px 28px rgba(0,0,0,.12);
+      --sh-lg:    0 20px 56px rgba(0,0,0,.20);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+    h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1.12}
+
+    /* ── HERO ── */
+    .hero{
+      display:grid;grid-template-columns:52% 1fr;
+      height:100vh;max-height:640px;min-height:460px;
+      overflow:hidden;
+    }
+    .hero__left{
+      background:var(--white);
+      display:flex;flex-direction:column;justify-content:center;
+      padding:40px 44px 40px 5%;
+    }
+    .hero__kicker{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(232,82,26,.09);border:1px solid rgba(232,82,26,.28);
+      color:var(--orange);font-family:'Montserrat',sans-serif;
+      font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      padding:4px 12px;border-radius:20px;margin-bottom:14px;width:fit-content;
+    }
+    .hero__club{font-size:clamp(2.6rem,4.2vw,3.8rem);color:var(--text);letter-spacing:-.03em;margin-bottom:4px}
+    .hero__tagline{
+      font-family:'Montserrat',sans-serif;font-weight:600;font-size:clamp(.85rem,1.1vw,.98rem);
+      color:var(--g600);margin-bottom:14px;line-height:1.5;max-width:440px;
+    }
+    .hero__tagline strong{color:var(--text);font-weight:700}
+    .hero__headline{
+      font-size:clamp(.9rem,1.2vw,1.05rem);color:var(--orange);
+      font-family:'Montserrat',sans-serif;font-weight:800;
+      line-height:1.5;margin-bottom:24px;max-width:440px;
+    }
+    .hero__actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+    .btn-primary{
+      background:var(--orange);color:var(--white);text-decoration:none;
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;
+      padding:12px 28px;border-radius:var(--r);border:none;cursor:pointer;
+      text-transform:uppercase;letter-spacing:.04em;
+      transition:background .2s,transform .15s,box-shadow .2s;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary:hover{background:var(--orange-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,82,26,.4)}
+    .btn-ghost-dark{
+      color:var(--green);text-decoration:none;
+      font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;
+      border:2px solid var(--green);padding:10px 18px;border-radius:var(--r);
+      transition:all .2s;display:inline-flex;align-items:center;gap:6px;
+    }
+    .btn-ghost-dark:hover{background:var(--green);color:var(--white)}
+    .hero__stats{
+      display:flex;gap:20px;flex-wrap:wrap;
+      padding-top:20px;border-top:2px solid var(--g200);
+    }
+    .stat__num{color:var(--orange);font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.45rem;line-height:1}
+    .stat__lbl{color:var(--g600);font-size:9px;letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+
+    /* Hero right: video only */
+    .hero__right{position:relative;overflow:hidden;background:var(--g100)}
+    .hero__right video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero__right-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to right,rgba(255,255,255,.35) 0%,transparent 25%);
+    }
+    .vol-btn{
+      position:absolute;bottom:14px;right:14px;z-index:10;
+      width:38px;height:38px;border-radius:50%;
+      background:rgba(0,0,0,.5);backdrop-filter:blur(6px);
+      border:1.5px solid rgba(255,255,255,.3);
+      color:var(--white);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      font-size:15px;transition:background .2s,transform .15s;
+    }
+    .vol-btn:hover{background:rgba(232,82,26,.85);transform:scale(1.1)}
+
+    /* ── LEAD FORM SECTION ── */
+    .form-section{padding:72px 5%;background:var(--green)}
+    .form-section__inner{max-width:640px;margin:0 auto;text-align:center}
+    .form-section__copy h2{color:var(--white);font-size:clamp(1.6rem,2.4vw,2.2rem);margin-bottom:12px}
+    .form-section__copy h2 em{color:var(--gold);font-style:normal}
+    .form-section__copy p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7;margin-bottom:28px}
+    .form-section__contacts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+    .form-contact{
+      display:flex;align-items:center;gap:12px;flex:1;min-width:240px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--r);padding:16px 20px;text-align:left;
+      color:var(--white);text-decoration:none;
+      font-family:'Montserrat',sans-serif;font-weight:600;font-size:.88rem;
+      transition:background .2s,border-color .2s;
+    }
+    .form-contact:hover{background:rgba(255,255,255,.14);border-color:rgba(232,82,26,.5)}
+    .form-contact__icon{font-size:1.2rem;flex-shrink:0}
+    .form-contact span{color:rgba(255,255,255,.55);font-size:.78rem;display:block;font-weight:400}
+
+    /* ── TRUST BAR ── */
+    .trust-bar{background:var(--green);padding:12px 5%}
+    .trust-bar__inner{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;
+    }
+    .trust-item{
+      display:flex;align-items:center;gap:8px;
+      font-size:12px;font-family:'Montserrat',sans-serif;font-weight:600;
+      color:rgba(255,255,255,.85);
+    }
+    .trust-sep{color:rgba(255,255,255,.2)}
+
+    /* ── SHARED ── */
+    .section-header{text-align:center;margin-bottom:48px}
+    .label-tag{
+      display:inline-block;background:var(--orange);color:var(--white);
+      font-family:'Montserrat',sans-serif;font-weight:800;
+      font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+      padding:5px 14px;border-radius:3px;margin-bottom:14px;
+    }
+    .section__title{font-size:clamp(1.8rem,2.6vw,2.4rem);text-align:center;margin-bottom:12px;letter-spacing:-.02em}
+    .section__sub{text-align:center;color:var(--g600);font-size:.97rem;line-height:1.7;max-width:580px;margin:0 auto}
+    .on-dark .section__title{color:var(--white)}
+    .on-dark .section__sub{color:rgba(255,255,255,.6)}
+
+    /* ── PARALLAX BANNER ── */
+    .parallax-banner{
+      position:relative;height:400px;overflow:hidden;
+      display:flex;align-items:center;
+    }
+    .parallax-banner__bg{
+      position:absolute;inset:-80px 0;
+      background-size:cover;background-position:center;will-change:transform;
+    }
+    .parallax-banner__overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to right,rgba(27,61,42,.9) 0%,rgba(27,61,42,.6) 55%,rgba(27,61,42,.3) 100%);
+    }
+    .parallax-banner__content{position:relative;z-index:2;max-width:640px;padding:0 5%}
+    .parallax-banner h2{color:var(--white);font-size:clamp(1.9rem,2.8vw,2.6rem);margin-bottom:14px}
+    .parallax-banner h2 em{color:var(--gold);font-style:normal}
+    .parallax-banner p{color:rgba(255,255,255,.75);font-size:1rem;line-height:1.7;margin-bottom:26px}
+
+    /* ── CAIXA ── */
+    .caixa-section{padding:88px 5%;background:var(--cream)}
+    .caixa-wrapper{max-width:1060px;margin:0 auto}
+    .caixa-accordion{
+      display:flex;gap:0;margin-bottom:28px;
+      border:1px solid var(--g200);border-radius:10px;overflow:hidden;
+      background:var(--white);box-shadow:var(--sh-sm);
+    }
+    .caixa-panel{
+      flex:1;cursor:pointer;border-right:1px solid var(--g200);
+      transition:flex .45s cubic-bezier(.4,0,.2,1),background .2s;
+      overflow:hidden;min-width:0;
+    }
+    .caixa-panel:last-child{border-right:none}
+    .caixa-panel--active{flex:3.2;background:var(--white)}
+    .caixa-panel--main.caixa-panel--active{background:var(--green)}
+    .caixa-panel__header{
+      display:flex;align-items:center;gap:10px;
+      padding:18px 16px;white-space:nowrap;overflow:hidden;
+    }
+    .caixa-panel__num{
+      width:28px;height:28px;border-radius:50%;flex-shrink:0;
+      background:var(--orange);color:var(--white);
+      font-family:'Montserrat',sans-serif;font-weight:900;font-size:12px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .caixa-panel--main .caixa-panel__num{background:var(--gold);color:var(--green)}
+    .caixa-panel__title{
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:.85rem;
+      color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .caixa-panel--active .caixa-panel__title{color:var(--orange)}
+    .caixa-panel--main.caixa-panel--active .caixa-panel__title{color:var(--gold)}
+    .caixa-panel__body{
+      max-height:0;overflow:hidden;opacity:0;padding:0 16px;
+      transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .3s;
+    }
+    .caixa-panel--active .caixa-panel__body{max-height:120px;opacity:1;padding:0 16px 18px}
+    .caixa-panel__body p{font-size:.83rem;line-height:1.6;color:var(--g600)}
+    .caixa-panel--main.caixa-panel--active .caixa-panel__body p{color:rgba(255,255,255,.7)}
+    .caixa-photo{border-radius:10px;overflow:hidden;box-shadow:var(--sh-lg)}
+    .caixa-photo img{width:100%;display:block;max-height:580px;object-fit:cover;object-position:center}
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip{display:grid;grid-template-columns:repeat(3,1fr);height:320px;overflow:hidden}
+    .photo-strip__col{position:relative;overflow:hidden;cursor:pointer}
+    .photo-strip__col-bg{
+      position:absolute;inset:-60px 0;
+      background-size:cover;background-position:center;will-change:transform;
+      transition:transform .1s linear;
+    }
+    .photo-strip__col:hover .photo-strip__col-bg{transform:scale(1.04) !important}
+    .photo-strip__overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(27,61,42,.78) 0%,transparent 55%);
+    }
+    .photo-strip__label{
+      position:absolute;bottom:18px;left:18px;color:var(--white);
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:.88rem;
+    }
+    .photo-strip__label span{color:var(--gold);display:block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+    .photo-strip__more{
+      position:absolute;bottom:18px;right:18px;color:var(--gold);
+      font-family:'Montserrat',sans-serif;font-weight:700;font-size:.74rem;
+      opacity:0;transform:translateX(-4px);
+      transition:opacity .2s ease,transform .2s ease;
+    }
+    .photo-strip__col:hover .photo-strip__more{opacity:1;transform:translateX(0)}
+
+    /* ── AUDIENCE MODAL ── */
+    .audience-modal{
+      position:fixed;inset:0;z-index:300;
+      background:rgba(10,20,14,.78);
+      display:flex;align-items:center;justify-content:center;padding:5%;
+      opacity:0;visibility:hidden;
+      transition:opacity .25s ease,visibility .25s;
+    }
+    .audience-modal.active{opacity:1;visibility:visible}
+    .audience-modal__box{
+      position:relative;background:var(--green);border-radius:12px;
+      max-width:640px;width:100%;max-height:82vh;overflow-y:auto;
+      padding:40px 38px;box-shadow:var(--sh-lg);
+      transform:translateY(16px);transition:transform .25s ease;
+    }
+    .audience-modal.active .audience-modal__box{transform:translateY(0)}
+    .audience-modal__close{
+      position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+      background:rgba(255,255,255,.1);border:none;color:var(--white);
+      font-size:18px;line-height:1;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:background .2s;
+    }
+    .audience-modal__close:hover{background:rgba(232,82,26,.7)}
+    .audience-modal__eyebrow{color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+    .audience-modal__box h4{color:var(--white);font-size:1.25rem;line-height:1.35;margin-bottom:18px;padding-right:20px}
+    .audience-modal__box p{color:rgba(255,255,255,.78);font-size:.92rem;line-height:1.7;margin-bottom:14px}
+    .audience-modal__box p:last-child{margin-bottom:0;color:var(--gold);font-weight:700}
+    .audience-modal__box::-webkit-scrollbar{width:6px}
+    .audience-modal__box::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:3px}
+    @media(max-width:600px){
+      .audience-modal__box{padding:30px 22px}
+      .audience-modal__box h4{font-size:1.1rem}
+    }
+
+    /* ── PRODUCTS (2 groups) ── */
+    .products-section{padding:88px 5%;background:var(--white)}
+    .products-tabs{
+      max-width:860px;margin:0 auto 40px;
+      display:flex;border:2px solid var(--g200);border-radius:8px;overflow:hidden;
+    }
+    .prod-tab{
+      flex:1;padding:16px 12px;text-align:center;cursor:pointer;
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:.88rem;
+      color:var(--g600);background:var(--g50);border:none;
+      border-right:2px solid var(--g200);transition:all .2s;
+    }
+    .prod-tab:last-child{border-right:none}
+    .prod-tab.active{background:var(--green);color:var(--white)}
+    .prod-tab span{display:block;font-size:.72rem;font-weight:600;opacity:.75;margin-top:3px}
+    .prod-panel{display:none;max-width:960px;margin:0 auto}
+    .prod-panel.active{display:block}
+    .prod-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    .prod-info h3{font-size:1.6rem;color:var(--green);margin-bottom:10px}
+    .prod-info h3 em{color:var(--orange);font-style:normal}
+    .prod-info p{font-size:.93rem;color:var(--g600);line-height:1.7;margin-bottom:20px}
+    .prod-cta{display:inline-block;background:var(--green);color:var(--white);text-decoration:none;font-family:'Montserrat',sans-serif;font-weight:800;font-size:13px;padding:13px 28px;border-radius:var(--r);text-transform:uppercase;letter-spacing:.04em;transition:all .2s}
+    .prod-cta:hover{background:var(--green-m);transform:translateY(-1px);box-shadow:var(--sh-md)}
+
+    /* Price list */
+    .areas-title{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--g600);margin-bottom:14px}
+    .price-list{display:flex;flex-direction:column;gap:8px}
+    .price-item{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);
+      padding:12px 16px;
+      transition:border-color .2s,background .2s;
+    }
+    .price-item:hover{border-color:var(--orange);background:rgba(232,82,26,.05)}
+    .price-item span{font-size:.85rem;font-weight:600;color:var(--text)}
+    .price-item span small{display:block;font-size:.72rem;font-weight:400;color:var(--g600);margin-top:2px}
+    .price-item strong{
+      font-family:'Montserrat',sans-serif;font-weight:800;font-size:.95rem;color:var(--orange);
+      white-space:nowrap;flex-shrink:0;
+    }
+    .price-item strong small{font-size:.68rem;font-weight:600;color:var(--g600)}
+    .price-item--full{background:var(--green);border-color:var(--green)}
+    .price-item--full span,.price-item--full span small{color:var(--white)}
+    .price-item--full strong{color:var(--gold)}
+    .price-item--full strong small{color:rgba(255,255,255,.6)}
+    .price-item--full:hover{background:var(--green-m);border-color:var(--green-m)}
+
+    /* ── NOVIDADES 2026 ── */
+    .news-section{padding:80px 5%;background:var(--green)}
+    .news-grid{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .news-card{
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+      border-radius:8px;padding:28px 24px;
+      transition:background .2s,border-color .2s;
+    }
+    .news-card:hover{background:rgba(255,255,255,.13);border-color:rgba(232,82,26,.4)}
+    .news-card__badge{
+      display:inline-block;background:var(--gold);color:var(--green);
+      font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;
+      letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:14px;
+    }
+    .news-card h3{color:var(--white);font-size:1.05rem;margin-bottom:8px}
+    .news-card p{color:rgba(255,255,255,.6);font-size:.87rem;line-height:1.65}
+
+    /* ── VANTAGENS ── */
+    .vantagens-section{padding:88px 5%;background:var(--g100)}
+    .vantagens-list{
+      max-width:900px;margin:0 auto;
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    }
+    .vantagem-item{
+      background:var(--white);border:1px solid var(--g200);border-radius:8px;
+      padding:20px 22px;display:flex;gap:14px;align-items:flex-start;
+      transition:border-color .2s,box-shadow .2s,transform .2s;
+    }
+    .vantagem-item:hover{border-color:var(--orange);box-shadow:var(--sh-md);transform:translateY(-2px)}
+    .vantagem-item__dot{
+      width:10px;height:10px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:5px;
+    }
+    .vantagem-item p{font-size:.88rem;color:var(--g600);line-height:1.6}
+    .vantagem-item p strong{color:var(--text);font-weight:700}
+
+    /* ── TESTIMONIALS ── */
+    .testi-section{padding:88px 5%;background:var(--white)}
+    .testi-grid{
+      max-width:1060px;margin:0 auto;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    }
+    .testi-card{
+      background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:28px 24px;
+      transition:box-shadow .2s,border-color .2s;
+    }
+    .testi-card:hover{box-shadow:var(--sh-md);border-color:var(--orange)}
+    .testi-stars{color:var(--orange);font-size:15px;letter-spacing:2px;margin-bottom:14px}
+    .testi-text{font-size:.88rem;line-height:1.7;font-style:italic;margin-bottom:20px;color:var(--text)}
+    .testi-author{display:flex;align-items:center;gap:12px}
+    .testi-av{
+      width:42px;height:42px;border-radius:50%;flex-shrink:0;
+      background:var(--green);color:var(--white);
+      font-family:'Montserrat',sans-serif;font-weight:900;font-size:13px;
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid var(--orange);
+    }
+    .testi-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.87rem}
+    .testi-role{font-size:.75rem;color:var(--g600);margin-top:2px}
+
+    /* ── COMO ASSINAR (removed — merged into form-section) ── */
+
+    /* ── PARALLAX QUOTE ── */
+    .quote-banner{
+      position:relative;height:340px;overflow:hidden;
+      display:flex;align-items:center;
+    }
+    .quote-banner__bg{
+      position:absolute;inset:-80px 0;
+      background-size:cover;background-position:center;will-change:transform;
+      background-image:url('quote-bg.png');
+    }
+    .quote-banner__overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to right,rgba(1,27,53,.93) 0%,rgba(1,27,53,.7) 50%,rgba(1,27,53,.4) 100%);
+    }
+    .quote-banner__content{position:relative;z-index:2;padding:0 8%;max-width:700px}
+    .quote-banner blockquote{
+      color:var(--white);font-family:'Montserrat',sans-serif;
+      font-size:clamp(1.2rem,1.9vw,1.6rem);font-weight:700;line-height:1.4;margin-bottom:18px;
+    }
+    .quote-banner blockquote::before{content:'"';color:var(--gold);font-size:2.2em;line-height:0;vertical-align:-.3em;margin-right:4px}
+    .quote-banner cite{color:var(--gold);font-family:'Montserrat',sans-serif;font-size:.82rem;font-style:normal;font-weight:600}
+
+    /* ── FAQ ── */
+    .faq-section{padding:88px 5%;background:var(--cream)}
+    .faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+    .faq-item{border:1px solid var(--g200);border-radius:var(--r);background:var(--white)}
+    .faq-item[open]{border-color:var(--orange)}
+    .faq-item summary{
+      padding:15px 20px;font-family:'Montserrat',sans-serif;font-weight:700;
+      font-size:.9rem;cursor:pointer;list-style:none;
+      display:flex;justify-content:space-between;align-items:center;user-select:none;
+    }
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item[open] summary{color:var(--orange);border-bottom:1px solid var(--g200)}
+    .faq-item summary::after{content:'+';color:var(--orange);font-size:1.4rem;font-weight:400;flex-shrink:0}
+    .faq-item[open] summary::after{content:'−'}
+    .faq-body{padding:13px 20px;font-size:.87rem;color:var(--g600);line-height:1.7}
+
+    /* ── FINAL CTA ── */
+    .cta-section{
+      position:relative;height:460px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .cta-section__bg{
+      position:absolute;inset:-80px 0;background-size:cover;background-position:center;
+      background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&q=80');
+      will-change:transform;
+    }
+    .cta-section__overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(27,61,42,.94) 0%,rgba(10,20,14,.85) 100%);
+    }
+    .cta-section__content{position:relative;z-index:2;text-align:center;max-width:580px;padding:0 5%}
+    .cta-section h2{color:var(--white);font-size:clamp(2rem,3.2vw,2.7rem);margin-bottom:14px}
+    .cta-section h2 em{color:var(--gold);font-style:normal}
+    .cta-section p{color:rgba(255,255,255,.68);font-size:.97rem;line-height:1.7;margin-bottom:32px}
+
+    /* ── FOOTER ── */
+    .footer{
+      background:#0B1A11;color:rgba(255,255,255,.4);font-size:12px;
+      padding:26px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    }
+    .footer a{color:rgba(255,255,255,.4);text-decoration:none}
+    .footer a:hover{color:var(--orange)}
+    .footer__links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer__rt{color:var(--orange);font-family:'Montserrat',sans-serif;font-weight:900;font-size:14px}
+
+    /* ── PROOF BAR ── */
+    .proof-bar{
+      background:var(--orange);padding:18px 5%;
+      display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap;
+    }
+    .proof-item{text-align:center;color:var(--white)}
+    .proof-item__n{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.9rem;line-height:1}
+    .proof-item__l{font-size:10px;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.07em;opacity:.85;margin-top:2px}
+    .proof-sep{width:1px;height:36px;background:rgba(255,255,255,.28)}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px){
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero__right{min-height:600px}
+      .products-tabs{flex-direction:column}
+      .prod-tab{border-right:none;border-bottom:2px solid var(--g200)}
+      .prod-layout{grid-template-columns:1fr}
+      .vantagens-list{grid-template-columns:1fr}
+      .testi-grid{grid-template-columns:1fr}
+      .news-grid{grid-template-columns:1fr}
+      .photo-strip{grid-template-columns:1fr 1fr;height:240px}
+      .caixa-accordion{flex-direction:column}
+      .proof-sep{display:none}
+    }
+    @media(max-width:600px){
+      .form-contact{min-width:100%}
+      .photo-strip{grid-template-columns:1fr;height:auto}
+      .photo-strip__col{height:180px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- LEFT: headline -->
+  <div class="hero__left">
+    <div class="hero__kicker">Clube de Leitura Jurídico</div>
+    <h1 class="hero__club">RT Prime</h1>
+    <p class="hero__tagline">O clube de leitura jurídico da <strong>Thomson Reuters</strong> – Editora Revista dos Tribunais</p>
+    <p class="hero__headline">O mais amplo clube de assinatura de livros jurídicos do Brasil, o único com curadoria por área do Direito!</p>
+    <div class="hero__actions">
+      <a href="#como-assinar" class="btn-primary">Solicite contato →</a>
+      <a href="#produtos" class="btn-ghost-dark">Ver produtos ↓</a>
+    </div>
+    <div class="hero__stats">
+      <div><div class="stat__num">+1.300</div><div class="stat__lbl">livros no acervo digital</div></div>
+      <div><div class="stat__num">+115</div><div class="stat__lbl">anos Revista dos Tribunais</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: vídeo -->
+  <div class="hero__right">
+    <video id="hero-video" autoplay muted loop playsinline>
+      <source src="rt-prime-video.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__right-overlay"></div>
+    <button class="vol-btn" id="vol-btn" title="Ativar som">🔇</button>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar__inner">
+    <div class="trust-item">Revista dos Tribunais desde 1912</div>
+    <span class="trust-sep">|</span>
+    <div class="trust-item">Curadoria por área do Direito</div>
+    <span class="trust-sep">|</span>
+    <div class="trust-item">Acesso via ProView — online e offline</div>
+  </div>
+</div>
+
+<!-- ═══ PARALLAX BANNER ═══ -->
+<div class="parallax-banner" id="pb1">
+  <div class="parallax-banner__bg" id="pb1-bg"
+    style="background-image:url('biblioteca.avif')"></div>
+  <div class="parallax-banner__overlay"></div>
+  <div class="parallax-banner__content">
+    <h2>Juristas que leem<br><em>lideram.</em></h2>
+    <p>A Revista dos Tribunais acompanha os grandes nomes do Direito brasileiro há mais de 115 anos. Com o RT Prime, essa tradição chega todo mês para você, fisicamente ou digitalmente — com curadoria feita por especialistas da sua área.</p>
+    <a href="#como-assinar" class="btn-primary">Quero fazer parte →</a>
+  </div>
+</div>
+
+<!-- ═══ O QUE VEM NA CAIXA ═══ -->
+<section class="caixa-section" id="caixa">
+  <div class="section-header">
+    <span class="label-tag">RT Prime Impresso</span>
+    <h2 class="section__title">Confira o que você recebe mensalmente</h2>
+    <p class="section__sub">Um kit exclusivo pensado para transformar sua experiência de assinante em algo único e memorável.</p>
+  </div>
+  <div class="caixa-wrapper">
+    <div class="caixa-accordion" id="caixa-accordion">
+      <div class="caixa-panel caixa-panel--main caixa-panel--active" data-index="0">
+        <div class="caixa-panel__header">
+          <div class="caixa-panel__num">1</div>
+          <span class="caixa-panel__title">Livro do Mês</span>
+        </div>
+        <div class="caixa-panel__body"><p>Livro jurídico ou revista especializada da sua área, selecionado com curadoria de especialistas da Editora Revista dos Tribunais.</p></div>
+      </div>
+      <div class="caixa-panel" data-index="1">
+        <div class="caixa-panel__header">
+          <div class="caixa-panel__num">2</div>
+          <span class="caixa-panel__title">Diálogos</span>
+        </div>
+        <div class="caixa-panel__body"><p>Newsletter impressa com entrevista exclusiva com um dos nossos autores e conteúdo jurídico em destaque.</p></div>
+      </div>
+      <div class="caixa-panel" data-index="2">
+        <div class="caixa-panel__header">
+          <div class="caixa-panel__num">3</div>
+          <span class="caixa-panel__title">Cartão Postal</span>
+        </div>
+        <div class="caixa-panel__body"><p>Cartão colecionável mensal para decorar seu ambiente de trabalho — diferente a cada edição.</p></div>
+      </div>
+      <div class="caixa-panel" data-index="3">
+        <div class="caixa-panel__header">
+          <div class="caixa-panel__num">4</div>
+          <span class="caixa-panel__title">Marca-página</span>
+        </div>
+        <div class="caixa-panel__body"><p>Marca-página exclusivo RT Prime para acompanhar suas leituras, com design colecionável diferente todo mês.</p></div>
+      </div>
+      <div class="caixa-panel" data-index="4">
+        <div class="caixa-panel__header">
+          <div class="caixa-panel__num">5</div>
+          <span class="caixa-panel__title">Ex-Libris</span>
+        </div>
+        <div class="caixa-panel__body"><p>Adesivo ex-libris personalizado para identificar e personalizar seus livros, tornando sua coleção ainda mais especial.</p></div>
+      </div>
+    </div>
+    <div class="caixa-photo">
+      <img src="caixa-itens.jpg" alt="Kit mensal RT Prime: livro do mês, Diálogos, cartão postal, marca-página e adesivo ex-libris" />
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip" id="strip">
+  <div class="photo-strip__col" onclick="openAudienceModal('modal-advogados')">
+    <div class="photo-strip__col-bg" id="strip1"
+      style="background-image:url('https://images.unsplash.com/photo-1593115057322-e94b77572f20?w=800&q=80')"></div>
+    <div class="photo-strip__overlay"></div>
+    <div class="photo-strip__label"><span>Para</span>Advogados</div>
+    <div class="photo-strip__more">Ver mais →</div>
+  </div>
+  <div class="photo-strip__col" onclick="openAudienceModal('modal-carreiras')">
+    <div class="photo-strip__col-bg" id="strip2"
+      style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80')"></div>
+    <div class="photo-strip__overlay"></div>
+    <div class="photo-strip__label"><span>Para</span>Carreiras Públicas</div>
+    <div class="photo-strip__more">Ver mais →</div>
+  </div>
+  <div class="photo-strip__col" onclick="openAudienceModal('modal-academicos')">
+    <div class="photo-strip__col-bg" id="strip3"
+      style="background-image:url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80')"></div>
+    <div class="photo-strip__overlay"></div>
+    <div class="photo-strip__label"><span>Para</span>Acadêmicos</div>
+    <div class="photo-strip__more">Ver mais →</div>
+  </div>
+</div>
+
+<!-- AUDIENCE MODALS -->
+<div class="audience-modal" id="modal-advogados" onclick="if(event.target===this) closeAudienceModal(this)">
+  <div class="audience-modal__box">
+    <button class="audience-modal__close" onclick="closeAudienceModal(this.closest('.audience-modal'))">✕</button>
+    <div class="audience-modal__eyebrow">Para Advogados</div>
+    <h4>RT Prime: mais segurança, agilidade e autoridade para a advocacia</h4>
+    <p>Na rotina do advogado, cada argumento precisa ser bem fundamentado, cada prazo exige agilidade e cada decisão estratégica pode impactar diretamente o resultado de um caso. O Clube de Assinatura RT Prime é importante porque oferece acesso contínuo a conteúdos jurídicos de alta qualidade, atualizados e pensados para apoiar a prática profissional.</p>
+    <p>Com materiais doutrinários, jurisprudenciais, legislativos e conteúdos especializados, o advogado ganha mais segurança para elaborar petições, pareceres, recursos, contratos e estratégias processuais. Além disso, o RT Prime contribui para a atualização constante, essencial em um cenário jurídico que muda rapidamente.</p>
+    <p>Para quem atua na advocacia, estar bem informado não é um diferencial: é uma necessidade. O RT Prime ajuda o advogado a economizar tempo, fortalecer sua argumentação e entregar um trabalho mais técnico, confiável e competitivo.</p>
+    <p>RT Prime: conhecimento jurídico para advogar com mais precisão, confiança e resultado.</p>
+  </div>
+</div>
+<div class="audience-modal" id="modal-carreiras" onclick="if(event.target===this) closeAudienceModal(this)">
+  <div class="audience-modal__box">
+    <button class="audience-modal__close" onclick="closeAudienceModal(this.closest('.audience-modal'))">✕</button>
+    <div class="audience-modal__eyebrow">Para Carreiras Públicas</div>
+    <h4>RT Prime: apoio qualificado para decisões e manifestações jurídicas mais consistentes</h4>
+    <p>Magistrados e promotores lidam diariamente com temas complexos, grandes volumes de informação e a responsabilidade de aplicar o Direito com técnica, equilíbrio e segurança. Nesse contexto, o Clube de Assinatura RT Prime é uma ferramenta importante para ampliar o acesso a conteúdos jurídicos confiáveis, atualizados e aprofundados.</p>
+    <p>A assinatura permite acompanhar entendimentos doutrinários, atualizações legislativas, debates jurisprudenciais e análises especializadas que contribuem para a construção de decisões, pareceres, manifestações e atuações institucionais mais bem fundamentadas.</p>
+    <p>Para membros da magistratura e do Ministério Público, a atualização permanente é indispensável. O RT Prime oferece suporte intelectual para enfrentar questões jurídicas atuais, interpretar normas com maior profundidade e acompanhar a evolução do pensamento jurídico brasileiro.</p>
+    <p>RT Prime: conteúdo jurídico qualificado para quem tem a responsabilidade de interpretar, fiscalizar e aplicar o Direito.</p>
+  </div>
+</div>
+<div class="audience-modal" id="modal-academicos" onclick="if(event.target===this) closeAudienceModal(this)">
+  <div class="audience-modal__box">
+    <button class="audience-modal__close" onclick="closeAudienceModal(this.closest('.audience-modal'))">✕</button>
+    <div class="audience-modal__eyebrow">Para Acadêmicos</div>
+    <h4>RT Prime: o caminho para estudar Direito com mais profundidade e preparação profissional</h4>
+    <p>A formação jurídica exige mais do que assistir aulas e ler resumos. Para se destacar na faculdade, em estágios, concursos, OAB e no início da carreira, o estudante precisa desenvolver uma base sólida, pensamento crítico e familiaridade com fontes jurídicas confiáveis. O Clube de Assinatura RT Prime é importante justamente porque aproxima o estudante do conteúdo utilizado por profissionais do Direito.</p>
+    <p>Com acesso a materiais atualizados, obras, análises e conteúdos especializados, o estudante consegue aprofundar temas vistos em sala de aula, melhorar trabalhos acadêmicos, preparar-se para provas e compreender melhor a aplicação prática do Direito.</p>
+    <p>O RT Prime também ajuda o futuro profissional a criar o hábito da pesquisa jurídica qualificada, uma competência essencial para quem deseja atuar com excelência na advocacia, magistratura, Ministério Público, carreira pública ou acadêmica.</p>
+    <p>RT Prime: uma assinatura para transformar estudo em preparo, conhecimento em oportunidade e formação em carreira.</p>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section class="products-section" id="produtos">
+  <div class="section-header">
+    <span class="label-tag">Modalidades</span>
+    <h2 class="section__title">Conheça os produtos RT Prime</h2>
+    <p class="section__sub">Escolha a modalidade que melhor se encaixa na sua rotina jurídica. Assinaturas digitais ou impressas, com preços por formato e área.</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="products-tabs" role="tablist">
+    <button class="prod-tab active" onclick="switchTab(0)" role="tab">
+      Assinaturas Digitais<span>Revistas, livros ou pacote full</span>
+    </button>
+    <button class="prod-tab" onclick="switchTab(1)" role="tab">
+      Assinaturas Impressas<span>Livros e revistas por área</span>
+    </button>
+  </div>
+
+  <!-- Panel 0: Assinaturas Digitais -->
+  <div class="prod-panel active" id="panel-0">
+    <div class="prod-layout">
+      <div class="prod-info">
+        <h3>RT Prime <em>Digital</em></h3>
+        <p>Para você que prefere a comodidade de ter seu conteúdo sempre à mão, em qualquer lugar, <strong>online e offline</strong>!</p>
+        <p>Com acesso exclusivo através da plataforma <strong>ProView</strong> da Thomson Reuters, você terá uma biblioteca digital com <strong>mais de 1.300 livros</strong> sobre as principais áreas do Direito, com novos conteúdos mensais.</p>
+        <a href="#como-assinar" class="prod-cta">Solicitar contato →</a>
+      </div>
+      <div>
+        <div class="areas-title">Escolha seu plano</div>
+        <div class="price-list">
+          <div class="price-item"><span>RT Prime Revistas Full</span><strong>R$ 218,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Digital Full Livros</span><strong>R$ 159,00<small>/mês</small></strong></div>
+          <div class="price-item price-item--full"><span>RT Prime Plus <small>Digital, Livros e Revistas Full</small></span><strong>R$ 331,50<small>/mês</small></strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 1: Assinaturas Impressas -->
+  <div class="prod-panel" id="panel-1">
+    <div class="prod-layout">
+      <div class="prod-info">
+        <h3>RT Prime <em>Impresso</em></h3>
+        <p>Um livro jurídico ou uma revista especializada de áreas essenciais para o Direito, preparado sob a curadoria de especialistas jurídicos da Editora Revista dos Tribunais.</p>
+        <p>Ao assinar, você recebe mensalmente um <strong>kit exclusivo repleto de benefícios</strong>: livro do mês, Diálogos, cartão postal, marca-página e adesivo ex-libris personalizado.</p>
+        <a href="#como-assinar" class="prod-cta">Solicitar contato →</a>
+      </div>
+      <div>
+        <div class="areas-title">Escolha sua área</div>
+        <div class="price-list">
+          <div class="price-item"><span>RT Prime Revista dos Tribunais</span><strong>R$ 220,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Revista de Processo</span><strong>R$ 198,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Processo Civil</span><strong>R$ 176,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Direito Privado</span><strong>R$ 176,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Penal e Processo Penal</span><strong>R$ 176,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Direito Tributário</span><strong>R$ 193,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Direito Digital</span><strong>R$ 107,00<small>/mês</small></strong></div>
+          <div class="price-item"><span>RT Prime Livros Direito do Trabalho</span><strong>R$ 156,00<small>/mês</small></strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item"><div class="proof-item__n">+1.300</div><div class="proof-item__l">Livros no acervo digital</div></div>
+  <div class="proof-sep"></div>
+  <div class="proof-item"><div class="proof-item__n">+115</div><div class="proof-item__l">Anos Revista dos Tribunais</div></div>
+  <div class="proof-sep"></div>
+  <div class="proof-item"><div class="proof-item__n">4,9★</div><div class="proof-item__l">Avaliação dos assinantes</div></div>
+</div>
+
+<!-- ═══ NOVIDADES 2026 ═══ -->
+<section class="news-section">
+  <div class="section-header on-dark">
+    <span class="label-tag">Novidades 2026</span>
+    <h2 class="section__title">O que chegou de novo no RT Prime</h2>
+    <p class="section__sub">Benefícios exclusivos lançados em 2026 para enriquecer ainda mais a sua experiência.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-card__badge">Novo</div>
+      <h3>Minibooks</h3>
+      <p>Novos títulos cobrindo áreas tradicionais e inéditas do Direito, com curadoria de especialistas renomados da Editora RT. Leitura objetiva e de alto impacto.</p>
+    </div>
+    <div class="news-card">
+      <div class="news-card__badge">Novo · IA</div>
+      <h3>Oficina de Prompts</h3>
+      <p>Prompts mensais para otimização de rotinas profissionais e acadêmicas, com foco em Inteligência Artificial aplicada ao Direito. <span style="color:var(--gold)">Exclusivo RT Prime Digital.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VANTAGENS ═══ -->
+<section class="vantagens-section" id="vantagens">
+  <div class="section-header">
+    <span class="label-tag">Vantagens</span>
+    <h2 class="section__title">Vantagens de assinar o RT Prime</h2>
+    <p class="section__sub">Muito além dos livros — benefícios exclusivos para quem leva o Direito a sério.</p>
+  </div>
+  <div class="vantagens-list">
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Artigos do Legal Executive Institute</strong>, traduzidos, com técnicas de gestão e negócio jurídico.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Onboarding e treinamentos</strong> da plataforma.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Obras gratuitas em ProView</strong> e uma obra de destaque por trimestre para sua biblioteca digital.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Cupom de desconto exclusivo</strong> na Livraria RT para compras de obras impressas e digitais.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Artigos de degustação</strong> de outras revistas RT, ampliando seu acesso ao acervo jurídico.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>E-mail MKT semanal</strong> com dicas de uso e novidades.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Artigos jurídicos estrangeiros</strong>.</p></div>
+    <div class="vantagem-item"><div class="vantagem-item__dot"></div><p><strong>Convites para eventos de lançamento</strong> presenciais.</p></div>
+  </div>
+</section>
+
+<!-- ═══ PARALLAX QUOTE ═══ -->
+<div class="quote-banner">
+  <div class="quote-banner__bg" id="qb-bg"></div>
+  <div class="quote-banner__overlay"></div>
+  <div class="quote-banner__content">
+    <blockquote>A praticidade em receber em casa os livros e o atendimento de alto nível que recebo fazem toda a diferença na minha rotina como magistrado.</blockquote>
+    <cite>— Rodrigo, assinante do RT Prime Impresso Processo Civil</cite>
+  </div>
+</div>
+
+<!-- ═══ DEPOIMENTOS ═══ -->
+<section class="testi-section" id="depoimentos">
+  <div class="section-header">
+    <span class="label-tag">Depoimentos</span>
+    <h2 class="section__title">O que nossos clientes dizem sobre o RT Prime</h2>
+    <p class="section__sub">Confira os feedbacks dos leitores que assinam o nosso Clube de Leitura RT Prime.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"A principal razão para escolher a assinatura RT Prime foi a necessidade de mais atualização, incluindo melhores atualizações de matérias contextualizadas nos tribunais, e o que mais gosto é a possibilidade de poder ser usada para quem sabe escrever algum futuro artigo."</p>
+      <div class="testi-author">
+        <div class="testi-av">RI</div>
+        <div>
+          <div class="testi-name">Ricardo</div>
+          <div class="testi-role">Assinante RT Prime Impresso · Revista dos Tribunais</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Gosto muito da proposta de receber um bom livro sobre o assunto todo mês. O aprofundamento constante na temática processual permite atuar na magistratura da forma mais acertada possível — e o RT Prime ajuda nisso."</p>
+      <div class="testi-author">
+        <div class="testi-av">RO</div>
+        <div>
+          <div class="testi-name">Rodrigo</div>
+          <div class="testi-role">Assinante RT Prime Impresso · Processo Civil</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"A principal razão para eu escolher o RT Prime foi a qualidade das obras disponíveis na área do Direito Notarial e Registral. O RT Prime facilitou o acesso às obras mais recentes em tempo real, impactando positivamente minha rotina profissional."</p>
+      <div class="testi-author">
+        <div class="testi-av">FE</div>
+        <div>
+          <div class="testi-name">Fernanda</div>
+          <div class="testi-role">Assinante RT Prime Digital Livros Full</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <span class="label-tag">FAQ</span>
+    <h2 class="section__title">Perguntas frequentes</h2>
+    <p class="section__sub" style="margin-bottom:0">Tudo que você precisa saber antes de assinar.</p>
+  </div><br>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Quais são as modalidades disponíveis?</summary>
+      <div class="faq-body">O RT Prime possui duas modalidades: <strong>Assinaturas Digitais</strong> (Revistas Full, Digital Full Livros ou o pacote RT Prime Plus, com acesso via ProView) e <strong>Assinaturas Impressas</strong> (livros e revistas físicas por área do Direito, com kit mensal). Cada plano tem preço e benefícios específicos.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Como funciona a curadoria por área do Direito?</summary>
+      <div class="faq-body">No RT Prime Impresso, você escolhe sua área de atuação (ex: Direito Tributário, Processo Civil, Direito do Trabalho) e recebe mensalmente um livro ou revista especializada naquela área, selecionado pela equipe editorial da Revista dos Tribunais.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Como acesso os e-books no RT Prime Digital?</summary>
+      <div class="faq-body">O acesso é feito exclusivamente pela plataforma <strong>ProView</strong> da Thomson Reuters, disponível para desktop e app mobile (iOS e Android). Você pode acessar seu acervo online e offline, de qualquer dispositivo.</div>
+    </details>
+    <details class="faq-item">
+      <summary>Como faço para assinar?</summary>
+      <div class="faq-body">Você pode solicitar contato pelo formulário nesta página, ligar para <strong>0800 702 2433 (Opção 1)</strong> ou entrar em contato via WhatsApp pelo número <strong>+55 19 2846-5111</strong>. Nossa equipe entrará em contato para orientar na melhor escolha.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ COMO ASSINAR + FORMULÁRIO ═══ -->
+<section class="form-section" id="como-assinar">
+  <div class="form-section__inner">
+    <div class="form-section__copy">
+      <span class="label-tag">Como assinar</span>
+      <h2>Pronto para fazer parte do <em>RT Prime?</em></h2>
+      <p>Fale diretamente com nossa equipe especializada por telefone ou WhatsApp.</p>
+      <div class="form-section__contacts">
+        <a href="tel:08007022433" class="form-contact">
+          <span class="form-contact__icon">📞</span>
+          <div>
+            <strong>0800 702 2433</strong>
+            <span>Opção 1 — Segunda a Sexta, 9h às 18h</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5519284651111" class="form-contact" target="_blank">
+          <span class="form-contact__icon">💬</span>
+          <div>
+            <strong>+55 (19) 2846-5111</strong>
+            <span>WhatsApp — Atendimento via mensagem</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-section__bg" id="cta-bg"></div>
+  <div class="cta-section__overlay"></div>
+  <div class="cta-section__content">
+    <h2>Sua biblioteca jurídica<br><em>começa hoje.</em></h2>
+    <p>Junte-se a centenas de juristas que já evoluem na carreira com a curadoria da Revista dos Tribunais — a maior referência do Direito brasileiro há mais de 115 anos.</p>
+    <a href="#como-assinar" class="btn-primary" style="font-size:15px;padding:16px 40px">Solicitar contato →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <span class="footer__rt">RT Prime</span> · © 2026 Revista dos Tribunais · Thomson Reuters
+  </div>
+  <div class="footer__links">
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Termos de Uso</a>
+    <a href="tel:08007022433">0800 702 2433</a>
+    <a href="https://www.livrariart.com.br">Livraria RT</a>
+  </div>
+</footer>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+  // Audience modals
+  function openAudienceModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAudienceModal(modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.audience-modal.active').forEach(closeAudienceModal);
+    }
+  });
+
+  // Volume toggle
+  const vid = document.getElementById('hero-video');
+  const vBtn = document.getElementById('vol-btn');
+  vBtn.addEventListener('click', () => {
+    vid.muted = !vid.muted;
+    vBtn.textContent = vid.muted ? '🔇' : '🔊';
+    vBtn.title = vid.muted ? 'Ativar som' : 'Silenciar';
+  });
+
+  // Product tabs
+  function switchTab(idx) {
+    document.querySelectorAll('.prod-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+    document.querySelectorAll('.prod-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  }
+
+  // Caixa accordion
+  const panels = document.querySelectorAll('.caixa-panel');
+  panels.forEach(p => p.addEventListener('click', () => {
+    panels.forEach(x => x.classList.remove('caixa-panel--active'));
+    p.classList.add('caixa-panel--active');
+  }));
+  let accIdx = 0;
+  setInterval(() => {
+    if (document.querySelector('.caixa-accordion:hover')) return;
+    accIdx = (accIdx + 1) % panels.length;
+    panels.forEach(x => x.classList.remove('caixa-panel--active'));
+    panels[accIdx].classList.add('caixa-panel--active');
+  }, 3200);
+
+  // Parallax
+  const parallaxEls = [
+    { el: document.getElementById('pb1-bg'),  speed: .35 },
+    { el: document.getElementById('qb-bg'),   speed: .30 },
+    { el: document.getElementById('cta-bg'),  speed: .28 },
+  ];
+  const stripEls = [
+    { el: document.getElementById('strip1'), speed: .15 },
+    { el: document.getElementById('strip2'), speed: .20 },
+    { el: document.getElementById('strip3'), speed: .12 },
+  ];
+  function onScroll() {
+    const sy = window.scrollY;
+    [...parallaxEls, ...stripEls].forEach(({ el, speed }) => {
+      if (!el) return;
+      const rect = el.parentElement.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      el.style.transform = `translateY(${(sy - (sy + rect.top)) * speed}px)`;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Fade in on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold: .1 });
+  document.querySelectorAll('.vantagem-item, .testi-card, .news-card, .price-item').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)';
+    el.style.transition='opacity .5s ease, transform .5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
